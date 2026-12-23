@@ -1,0 +1,76 @@
+{
+  "brand": "Install Gate",
+  "networks": [
+    {
+      "name": "install_gate",
+      "front_man": "install_gate_assistant",
+      "hocon": "./install_gate.network.json",
+      "description": "Checks npm and PyPI packages before you, or your coding agent, install them.",
+      "tags": [
+        "developer-tools",
+        "supply-chain-security"
+      ],
+      "sample_queries": [
+        "Is it safe to run: npm i react-codeshift crossenv?",
+        "Check pip install cv2 requests before I run it.",
+        "My coding agent wants uvx ruff and npx tsc. Which one should I stop?",
+        "Can you read the source code of a package and prove it has no bugs?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "install_gate",
+    "front_man": "install_gate_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#17365c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "install_gate",
+        "front_man": "install_gate_assistant",
+        "aliases": [
+          "install_gate",
+          "install_gate_assistant"
+        ],
+        "url": "install_gate"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_packages"
+    ]
+  }
+}

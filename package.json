@@ -1,0 +1,12 @@
+{
+  "name": "install-gate",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/scripts/build_network.mjs install_gate.hocon --manifest agent-manifest.json",
+    "start": "node tools/scripts/serve_site.mjs . --port 8080",
+    "test": "node --test tests/gate.test.mjs"
+  }
+}

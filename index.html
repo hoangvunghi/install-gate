@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Gate: check packages before your agent installs them</title>
+<meta name="description" content="Paste an install command. Install Gate checks every npm and PyPI package for made-up names, look-alikes, malware and versions too new to trust.">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="js/page.mjs"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<main>
+<section class="top" aria-labelledby="h">
+  <h1 id="h">Your agent is about to run npm install. Stop it here first.</h1>
+  <p class="lead">AI coding agents sometimes invent package names, and attackers register those names. Paste the command and every package gets looked up before anything is installed.</p>
+  <form id="gate">
+    <label for="cmd">Install command</label>
+    <textarea id="cmd" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="npm i react zod"></textarea>
+    <div class="row"><button type="submit" id="go">Check packages</button>
+      <span>Try:</span>
+      <button type="button" class="ex">npm i react crossenv lodahs</button>
+      <button type="button" class="ex">pip install cv2 requests</button></div>
+  </form>
+  <div class="barrier" id="barrier" data-state="idle" aria-hidden="true"><i class="arm"></i><i class="post"></i></div>
+  <div id="out" role="status" aria-live="polite"></div>
+</section>
+<section aria-labelledby="rules"><h2 id="rules">What it stops</h2>
+  <dl class="rules">
+    <div><dt>Names that do not exist</dt><dd>The usual sign of a hallucinated package.</dd></div>
+    <div><dt>Packages under 30 days old</dt><dd>Attackers register an invented name and wait.</dd></div>
+    <div><dt>Versions under 7 days old</dt><dd>Hijacked releases are usually caught within days. You get the newest version that is old enough.</dd></div>
+    <div><dt>Known malware</dt><dd>Names npm has seized, and versions listed in the OSV database.</dd></div>
+    <div><dt>Import names</dt><dd><code>pip install cv2</code> is not OpenCV.</dd></div>
+    <div><dt>Look-alikes and rarities</dt><dd>One letter off a popular name, or almost no downloads: it asks you first.</dd></div>
+  </dl>
+  <p>Passing means no warning sign was found. It does not prove the code is safe.</p>
+</section>
+<section aria-labelledby="agents"><h2 id="agents">Let your own agents ask</h2>
+  <p>Any site built on the open agentic web can add this network as a tool. Its agents then check packages through this page's shared read, with no account and no server.</p>
+  <p class="url"><code id="neturl">install_gate</code> <button type="button" id="copy">Copy network URL</button></p>
+</section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Or ask in your own words</h2>
+  <p>Two agents run in this tab: one talks to you, the other looks packages up. Bring your own model key.</p>
+  <p class="assistant-note">Your messages go to the model provider you choose. Your key stays in this browser. The checker above needs no key and sends package names only to npm, PyPI and OSV.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+</main>
+<footer><p>Install Gate is open source under Apache 2.0. It is not affiliated with npm, PyPI or OSV.</p></footer>
+</body>
+</html>
