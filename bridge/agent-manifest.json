@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "install_gate"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
