@@ -1,7 +1,7 @@
 @font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{--ink:#10233b;--navy:#17365c;--red:#c8202f;--green:#13724b;--amber:#9a5b00;--sky:#dfeaf3;--line:#b9cbdb;font-family:"Bricolage",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.5}
 *{box-sizing:border-box}
-body{margin:0;background:#fff}
+body{margin:0;background:#fff;overflow-x:clip}
 main{max-width:1040px;margin:auto;padding:0 22px}
 .top{background:var(--sky);margin:0 calc(50% - 50vw);padding:clamp(36px,7vw,84px) max(22px,calc(50vw - 498px)) 40px}
 h1{font-size:clamp(2.1rem,5.6vw,4rem);line-height:1.03;letter-spacing:-.03em;font-weight:750;max-width:17ch;margin:0 0 18px;text-wrap:balance}
